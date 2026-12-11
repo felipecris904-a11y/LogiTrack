@@ -243,6 +243,120 @@ erDiagram
     }
 ```
 
+## 📐 Diagrama de clases UML
+
+El siguiente diagrama representa las principales clases
+del dominio de LogiTrack, sus atributos y relaciones.
+
+```mermaid
+classDiagram
+    direction TB
+
+    class Usuario {
+        -Long id
+        -String nombre
+        -String username
+        -String email
+        -String password
+        -Rol rol
+    }
+
+    class Bodega {
+        -Long id
+        -String nombre
+        -String ubicacion
+        -Integer capacidad
+        -String encargado
+    }
+
+    class Producto {
+        -Long id
+        -String nombre
+        -String categoria
+        -BigDecimal precio
+        -Integer stock
+    }
+
+    class Inventario {
+        -Long id
+        -Bodega bodega
+        -Producto producto
+        -Integer cantidad
+    }
+
+    class Movimiento {
+        -Long id
+        -LocalDateTime fecha
+        -TipoMovimiento tipo
+        -Usuario usuario
+        -Bodega bodegaOrigen
+        -Bodega bodegaDestino
+    }
+
+    class DetalleMovimiento {
+        -Long id
+        -Movimiento movimiento
+        -Producto producto
+        -Integer cantidad
+    }
+
+    class Auditoria {
+        -Long id
+        -TipoOperacion tipoOperacion
+        -String entidad
+        -Long entidadId
+        -String usuario
+        -LocalDateTime fecha
+        -String valoresAnteriores
+        -String valoresNuevos
+    }
+
+    class Rol {
+        <<enumeration>>
+        ADMIN
+        EMPLEADO
+    }
+
+    class TipoMovimiento {
+        <<enumeration>>
+        ENTRADA
+        SALIDA
+        TRANSFERENCIA
+    }
+
+    class TipoOperacion {
+        <<enumeration>>
+        INSERT
+        UPDATE
+        DELETE
+    }
+
+    Usuario "1" --> "0..*" Movimiento : registra
+    Bodega "1" --> "0..*" Inventario : almacena
+    Producto "1" --> "0..*" Inventario : existencia
+    Bodega "0..1" <-- "0..*" Movimiento : origen
+    Bodega "0..1" <-- "0..*" Movimiento : destino
+    Movimiento "1" *-- "1..*" DetalleMovimiento : contiene
+    Producto "1" --> "0..*" DetalleMovimiento : referencia
+
+    Usuario --> Rol
+    Movimiento --> TipoMovimiento
+    Auditoria --> TipoOperacion
+```
+
+### Principios de diseño
+
+- Encapsulamiento de atributos.
+- Separación de responsabilidades.
+- Programación orientada a objetos.
+- Arquitectura por capas.
+- Uso de DTO para el intercambio de información.
+- Persistencia mediante JPA y Hibernate.
+- Auditoría mediante programación orientada a aspectos.
+- Control de acceso basado en roles.
+
+
+
 ## 🔐 Seguridad
 
 LogiTrack implementa:
@@ -392,11 +506,6 @@ Durante el desarrollo se realizaron pruebas manuales de:
 - Respuestas HTTP 403 ante operaciones no autorizadas.
 - Visualización de estadísticas.
 
-## 📸 Capturas del sistema
-
-Sección destinada a las capturas del inicio de sesión,
-dashboard, productos, bodegas, movimientos, reportes
-y centro de auditoría.
 
 ## 🎓 Contexto académico
 
