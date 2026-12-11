@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LogiTrack | Inicio de sesión</title>
+
+    <link rel="stylesheet" href="/css/login.css">
+
+    <script src="/js/auth.js" defer></script>
+</head>
+
+<body>
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<main class="login-container">
+
+    <!-- PANEL IZQUIERDO -->
+    <section class="brand-panel">
+
+        <div class="brand">
+
+            <div class="brand-logo">LT</div>
+
+            <div>
+                <h2>LogiTrack</h2>
+                <span>LOGISTICS COMMAND CENTER</span>
+            </div>
+
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            Sistema operativo
+        </div>
+
+        <!-- RADAR ANIMADO -->
+        <div class="radar" aria-hidden="true">
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+
+            <div class="radar-scan"></div>
+
+            <div class="radar-point point-one"></div>
+            <div class="radar-point point-two"></div>
+            <div class="radar-point point-three"></div>
+            <div class="radar-point point-four"></div>
+
+            <div class="radar-center">LT</div>
+
+        </div>
+
+        <div class="brand-description">
+
+            <h1>
+                El control está
+                <span>en tus manos.</span>
+            </h1>
+
+            <p>
+                Gestiona, supervisa y conecta toda tu
+                operación logística desde una sola plataforma.
+            </p>
+
+        </div>
+
+        <div class="feature-tags">
+
+            <span>Inventario inteligente</span>
+            <span>Control de bodegas</span>
+            <span>Reportes dinámicos</span>
+
+        </div>
+
+    </section>
+
+    <!-- PANEL DERECHO -->
+    <section class="login-panel">
+
+        <div class="login-card">
+
+            <div class="welcome-label">
+                CENTRO DE OPERACIONES
+            </div>
+
+            <h2>Bienvenido</h2>
+
+            <p class="login-description">
+                Ingresa tus credenciales para continuar.
+            </p>
+
+            <form id="loginForm" method="post">
+
+                <!-- USUARIO -->
+                <div class="input-group">
+
+                    <label for="username">Usuario</label>
+
+                    <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Ingresa tu usuario"
+                            autocomplete="username"
+                            required
+                    >
+
+                </div>
+
+                <!-- CONTRASEÑA -->
+                <div class="input-group">
+
+                    <label for="password">Contraseña</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Ingresa tu contraseña"
+                                autocomplete="current-password"
+                                required
+                        >
+
+                        <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Mostrar contraseña"
+                        >
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTÓN LOGIN -->
+                <button
+                        type="submit"
+                        id="loginButton"
+                        class="login-button"
+                >
+                    Iniciar sesión →
+                </button>
+
+                <!-- MENSAJES -->
+                <div
+                        id="message"
+                        class="message"
+                        role="status"
+                        aria-live="polite"
+                ></div>
+
+            </form>
+
+            <div class="security-info">
+                Autenticación segura mediante JWT
+            </div>
+
+        </div>
+
+        <footer>
+            © 2026 LogiTrack S.A. | Todos los derechos reservados.
+        </footer>
+
+    </section>
+
+</main>
+
+</body>
+</html>

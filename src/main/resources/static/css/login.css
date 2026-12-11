@@ -1,0 +1,614 @@
+
+/* ========================================
+   LOGITRACK - LOGIN COMMAND CENTER
+======================================== */
+
+:root {
+    --background: #070b16;
+    --primary: #4285ff;
+    --purple: #8b5cf6;
+    --text: #f1f5ff;
+    --muted: #94a3b8;
+    --border: rgba(148, 163, 184, 0.15);
+    --success: #22c55e;
+    --danger: #ef4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* LUCES DEL FONDO */
+
+.background-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(160px);
+    pointer-events: none;
+    opacity: 0.18;
+}
+
+.glow-one {
+    background: var(--primary);
+    top: -200px;
+    left: -150px;
+}
+
+.glow-two {
+    background: var(--purple);
+    bottom: -200px;
+    right: -150px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.login-container {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    min-height: 100vh;
+}
+
+/* PANEL IZQUIERDO */
+
+.brand-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    gap: 28px;
+    border-right: 1px solid var(--border);
+    background-image:
+            linear-gradient(
+                    rgba(66, 133, 255, 0.04) 1px,
+                    transparent 1px
+            ),
+            linear-gradient(
+                    90deg,
+                    rgba(66, 133, 255, 0.04) 1px,
+                    transparent 1px
+            );
+    background-size: 45px 45px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand-logo {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(
+            135deg,
+            var(--primary),
+            var(--purple)
+    );
+    border-radius: 17px;
+    font-size: 24px;
+    font-weight: 800;
+    box-shadow: 0 0 35px rgba(66, 133, 255, 0.4);
+}
+
+.brand h2 {
+    font-size: 28px;
+    letter-spacing: -1px;
+}
+
+.brand span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+/* ESTADO DEL SISTEMA */
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    background: rgba(34, 197, 94, 0.06);
+    border-radius: 30px;
+    color: #4ade80;
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 12px var(--success);
+    animation: pulse 2s infinite;
+}
+
+/* RADAR LOGÍSTICO */
+
+.radar {
+    position: relative;
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    border: 1px solid rgba(66, 133, 255, 0.35);
+    background: radial-gradient(
+            circle,
+            rgba(66, 133, 255, 0.12),
+            transparent 70%
+    );
+    box-shadow:
+            0 0 50px rgba(66, 133, 255, 0.1),
+            inset 0 0 30px rgba(66, 133, 255, 0.08);
+    overflow: hidden;
+}
+
+.radar::before,
+.radar::after {
+    content: "";
+    position: absolute;
+    background: rgba(66, 133, 255, 0.2);
+}
+
+.radar::before {
+    width: 100%;
+    height: 1px;
+    top: 50%;
+}
+
+.radar::after {
+    height: 100%;
+    width: 1px;
+    left: 50%;
+}
+
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(66, 133, 255, 0.25);
+    border-radius: 50%;
+}
+
+.orbit-one {
+    width: 75px;
+    height: 75px;
+}
+
+.orbit-two {
+    width: 155px;
+    height: 155px;
+}
+
+.orbit-three {
+    width: 225px;
+    height: 225px;
+}
+
+/* ESCÁNER GIRATORIO */
+
+.radar-scan {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+            from 0deg,
+            transparent 0deg,
+            transparent 270deg,
+            rgba(66, 133, 255, 0.05) 300deg,
+            rgba(66, 133, 255, 0.35) 359deg,
+            transparent 360deg
+    );
+    animation: radarRotate 5s linear infinite;
+}
+
+.radar-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: linear-gradient(
+            135deg,
+            var(--primary),
+            var(--purple)
+    );
+    box-shadow: 0 0 25px var(--primary);
+    font-weight: bold;
+    z-index: 2;
+}
+
+.radar-point {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: #60a5fa;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #60a5fa;
+    animation: pulse 2s infinite;
+}
+
+.point-one {
+    top: 22%;
+    left: 35%;
+}
+
+.point-two {
+    top: 65%;
+    left: 72%;
+    animation-delay: 0.5s;
+}
+
+.point-three {
+    top: 75%;
+    left: 30%;
+    animation-delay: 1s;
+}
+
+.point-four {
+    top: 30%;
+    left: 75%;
+    animation-delay: 1.5s;
+}
+
+/* DESCRIPCIÓN DE LOGITRACK */
+
+.brand-description {
+    text-align: center;
+    max-width: 550px;
+}
+
+.brand-description h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.brand-description h1 span {
+    display: block;
+    background: linear-gradient(
+            90deg,
+            #60a5fa,
+            #a78bfa
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.brand-description p {
+    margin-top: 18px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* ETIQUETAS */
+
+.feature-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.feature-tags span {
+    padding: 8px 13px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: var(--muted);
+    font-size: 11px;
+    background: rgba(255, 255, 255, 0.025);
+    transition: 0.3s;
+}
+
+.feature-tags span:hover {
+    border-color: var(--primary);
+    color: white;
+    background: rgba(66, 133, 255, 0.1);
+}
+
+/* PANEL DERECHO */
+
+.login-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    background: rgba(17, 24, 39, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    backdrop-filter: blur(25px);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+    animation: fadeUp 0.8s ease;
+}
+
+.welcome-label {
+    color: #60a5fa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.login-card h2 {
+    font-size: 36px;
+    letter-spacing: -1px;
+}
+
+.login-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+/* FORMULARIO */
+
+.input-group {
+    margin-bottom: 23px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    height: 53px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    background: rgba(7, 11, 22, 0.8);
+    border-radius: 11px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input::placeholder {
+    color: #64748b;
+}
+
+.input-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(66, 133, 255, 0.1);
+}
+
+/* MOSTRAR CONTRASEÑA */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 85px;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #60a5fa;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.toggle-password:hover {
+    color: white;
+}
+
+/* BOTÓN DE INICIO DE SESIÓN */
+
+.login-button {
+    position: relative;
+    width: 100%;
+    height: 54px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(
+            110deg,
+            #2563eb,
+            #7c3aed
+    );
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(66, 133, 255, 0.35);
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+.login-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+button:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 4px;
+}
+
+/* MENSAJES DEL SISTEMA */
+
+.message {
+    margin-top: 18px;
+    font-size: 13px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.message.error {
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.message.success {
+    color: #4ade80;
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    padding: 12px;
+    border-radius: 9px;
+}
+
+/* INFORMACIÓN DE SEGURIDAD */
+
+.security-info {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.login-panel footer {
+    margin-top: 30px;
+    color: #64748b;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* ANIMACIONES */
+
+@keyframes radarRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 12px currentColor;
+    }
+
+    50% {
+        opacity: 0.5;
+        box-shadow: 0 0 22px currentColor;
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 900px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 40px 20px;
+    }
+
+    .radar {
+        width: 240px;
+        height: 240px;
+    }
+
+    .login-panel {
+        padding: 35px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 25px;
+    }
+
+    .brand-description h1 {
+        font-size: 34px;
+    }
+
+    .brand-panel {
+        gap: 22px;
+    }
+
+    .radar {
+        width: 200px;
+        height: 200px;
+    }
+
+    .orbit-three {
+        width: 175px;
+        height: 175px;
+    }
+
+    .login-card h2 {
+        font-size: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LogiTrack | Command Center</title>
+
+    <!-- ESTILOS -->
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+
+    <!-- LIBRERÍAS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+    <!-- JAVASCRIPT -->
+    <script src="/js/api.js" defer></script>
+    <script src="/js/ui.js" defer></script>
+    <script src="/js/productos.js" defer></script>
+    <script src="/js/bodegas.js" defer></script>
+    <script src="/js/movimientos.js" defer></script>
+    <script src="/js/auditorias.js" defer></script>
+    <script src="/js/reportes.js" defer></script>
+    <script src="/js/dashboard.js" defer></script>
+
+</head>
+
+<body data-theme="dark">
+
+<div class="app-layout">
+
+    <!-- =====================================
+                MENÚ LATERAL
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-logo">LT</div>
+
+            <div>
+                <h2>LogiTrack</h2>
+                <span>COMMAND CENTER</span>
+            </div>
+
+        </div>
+
+        <div class="sidebar-status">
+            <span class="status-dot"></span>
+            <span id="connectionStatus">Verificando conexión</span>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <p class="nav-label">GENERAL</p>
+
+            <button class="nav-item active" data-view="resumen">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Resumen general</span>
+            </button>
+
+            <p class="nav-label">OPERACIONES</p>
+
+            <button class="nav-item" data-view="productos">
+                <i data-lucide="package"></i>
+                <span>Productos</span>
+            </button>
+
+            <button class="nav-item" data-view="bodegas">
+                <i data-lucide="warehouse"></i>
+                <span>Bodegas</span>
+            </button>
+
+            <button class="nav-item" data-view="movimientos">
+                <i data-lucide="arrow-left-right"></i>
+                <span>Movimientos</span>
+            </button>
+
+            <p class="nav-label">INTELIGENCIA</p>
+
+            <button class="nav-item" data-view="reportes">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Reportes</span>
+            </button>
+
+            <button
+                    class="nav-item"
+                    data-view="auditorias"
+                    data-admin-only
+                    hidden
+            >
+                <i data-lucide="shield-check"></i>
+                <span>Auditorías</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="version-info">
+                <span>LOGITRACK SYSTEM</span>
+                <small>Versión 1.0.0</small>
+            </div>
+
+            <button class="logout-button" id="logoutButton">
+                <i data-lucide="log-out"></i>
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- =====================================
+                CONTENIDO PRINCIPAL
+    ====================================== -->
+
+    <main class="main-content">
+
+        <!-- BARRA SUPERIOR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                        class="icon-button"
+                        id="menuButton"
+                        aria-label="Abrir menú"
+                >
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div class="breadcrumb">
+                    LogiTrack /
+                    <span id="currentView">Resumen</span>
+                </div>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <button
+                        class="icon-button"
+                        id="refreshButton"
+                        title="Actualizar información"
+                        aria-label="Actualizar información"
+                >
+                    <i data-lucide="refresh-cw"></i>
+                </button>
+
+                <button
+                        class="icon-button"
+                        id="themeButton"
+                        title="Cambiar tema"
+                        aria-label="Cambiar tema"
+                >
+                    <i data-lucide="sun"></i>
+                </button>
+
+                <button
+                        class="icon-button notification-button"
+                        id="notificationButton"
+                        aria-label="Notificaciones"
+                >
+                    <i data-lucide="bell"></i>
+
+                    <span id="notificationCount" hidden>0</span>
+                </button>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar" id="userAvatar">
+                        U
+                    </div>
+
+                    <div class="user-information">
+                        <strong id="userName">Usuario</strong>
+                        <span id="userRole">Cargando...</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- =================================
+                  VISTA RESUMEN
+        ================================== -->
+
+        <section class="view active" id="view-resumen">
+
+            <!-- BIENVENIDA -->
+
+            <div class="welcome-banner">
+
+                <div>
+
+                    <div class="eyebrow">
+                        LOGISTICS COMMAND CENTER
+                    </div>
+
+                    <h1>
+                        Bienvenido,
+                        <span id="welcomeName">Usuario</span>
+                    </h1>
+
+                    <p>
+                        Supervisa toda tu operación logística
+                        desde un solo lugar.
+                    </p>
+
+                    <span class="current-date" id="currentDate"></span>
+
+                </div>
+
+                <div class="banner-icon">
+                    <i data-lucide="boxes"></i>
+                </div>
+
+            </div>
+
+            <!-- TARJETAS ESTADÍSTICAS -->
+
+            <div class="metrics-grid">
+
+                <article class="metric-card blue">
+
+                    <div class="metric-header">
+
+                        <div class="metric-icon">
+                            <i data-lucide="boxes"></i>
+                        </div>
+
+                        <span>INVENTARIO</span>
+
+                    </div>
+
+                    <p>Stock total</p>
+
+                    <h2 id="totalStock">—</h2>
+
+                    <small>Unidades disponibles</small>
+
+                </article>
+
+                <article class="metric-card purple">
+
+                    <div class="metric-header">
+
+                        <div class="metric-icon">
+                            <i data-lucide="warehouse"></i>
+                        </div>
+
+                        <span>ALMACENAMIENTO</span>
+
+                    </div>
+
+                    <p>Total de bodegas</p>
+
+                    <h2 id="totalBodegas">—</h2>
+
+                    <small>Bodegas registradas</small>
+
+                </article>
+
+                <article class="metric-card green">
+
+                    <div class="metric-header">
+
+                        <div class="metric-icon">
+                            <i data-lucide="package"></i>
+                        </div>
+
+                        <span>CATÁLOGO</span>
+
+                    </div>
+
+                    <p>Total de productos</p>
+
+                    <h2 id="totalProductos">—</h2>
+
+                    <small>Productos registrados</small>
+
+                </article>
+
+                <article class="metric-card orange">
+
+                    <div class="metric-header">
+
+                        <div class="metric-icon">
+                            <i data-lucide="activity"></i>
+                        </div>
+
+                        <span>ACTIVIDAD</span>
+
+                    </div>
+
+                    <p>Total de movimientos</p>
+
+                    <h2 id="totalMovimientos">—</h2>
+
+                    <small>Operaciones registradas</small>
+
+                </article>
+
+            </div>
+
+            <!-- GRÁFICAS -->
+
+            <div class="charts-grid">
+
+                <article class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Distribución de inventario</h3>
+                            <p>Stock disponible por bodega</p>
+                        </div>
+
+                        <i data-lucide="chart-pie"></i>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas id="stockChart"></canvas>
+
+                    </div>
+
+                </article>
+
+                <article class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Actividad logística</h3>
+                            <p>Entradas, salidas y transferencias</p>
+                        </div>
+
+                        <i data-lucide="chart-column"></i>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas id="movementsChart"></canvas>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- CAPACIDAD Y ALERTAS -->
+
+            <div class="charts-grid">
+
+                <article class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Capacidad de bodegas</h3>
+                            <p>Ocupación actual</p>
+                        </div>
+
+                        <i data-lucide="warehouse"></i>
+
+                    </div>
+
+                    <div id="warehouseCapacity">
+
+                        <p>Cargando información...</p>
+
+                    </div>
+
+                </article>
+
+                <article class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Alertas del inventario</h3>
+                            <p>Productos que requieren atención</p>
+                        </div>
+
+                        <i data-lucide="triangle-alert"></i>
+
+                    </div>
+
+                    <div id="stockAlerts">
+
+                        <p>Cargando alertas...</p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- MOVIMIENTOS RECIENTES -->
+
+            <article class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Movimientos recientes</h3>
+                        <p>Últimas operaciones realizadas</p>
+                    </div>
+
+                    <button
+                            class="secondary-button"
+                            data-go-to="movimientos"
+                    >
+                        Ver todos
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tipo</th>
+                            <th>Usuario</th>
+                            <th>Fecha</th>
+                            <th>Unidades</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="recentMovementsBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- =================================
+                   PRODUCTOS
+        ================================== -->
+
+        <section class="view" id="view-productos" hidden>
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Gestión de productos</h1>
+                    <p>Administra el catálogo de inventario.</p>
+                </div>
+
+                <button
+                        class="primary-button"
+                        id="newProductButton"
+                        data-admin-only
+                        hidden
+                >
+                    <i data-lucide="plus"></i>
+                    Nuevo producto
+                </button>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="toolbar">
+
+                    <input
+                            type="search"
+                            id="productSearch"
+                            placeholder="Buscar producto..."
+                            aria-label="Buscar producto"
+                    >
+
+                    <select id="categoryFilter" aria-label="Categoría">
+                        <option value="">Todas las categorías</option>
+                    </select>
+
+                    <select id="stockFilter" aria-label="Estado del stock">
+                        <option value="">Todo el inventario</option>
+                        <option value="low">Stock bajo</option>
+                        <option value="available">Disponible</option>
+                    </select>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="productsTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+                    BODEGAS
+        ================================== -->
+
+        <section class="view" id="view-bodegas" hidden>
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Gestión de bodegas</h1>
+                    <p>Supervisa los centros de almacenamiento.</p>
+                </div>
+
+                <button
+                        class="primary-button"
+                        id="newWarehouseButton"
+                        data-admin-only
+                        hidden
+                >
+                    <i data-lucide="plus"></i>
+                    Nueva bodega
+                </button>
+
+            </div>
+
+            <div class="toolbar">
+
+                <input
+                        type="search"
+                        id="warehouseSearch"
+                        placeholder="Buscar bodega..."
+                        aria-label="Buscar bodega"
+                >
+
+            </div>
+
+            <div class="warehouse-grid" id="warehousesContainer"></div>
+
+        </section>
+
+        <!-- =================================
+                   MOVIMIENTOS
+        ================================== -->
+
+        <section class="view" id="view-movimientos" hidden>
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Movimientos de inventario</h1>
+                    <p>Controla todas las operaciones logísticas.</p>
+                </div>
+
+                <button class="primary-button" id="newMovementButton">
+                    <i data-lucide="plus"></i>
+                    Nuevo movimiento
+                </button>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="toolbar">
+
+                    <select id="movementTypeFilter" aria-label="Tipo de movimiento">
+
+                        <option value="">Todos los movimientos</option>
+                        <option value="ENTRADA">Entradas</option>
+                        <option value="SALIDA">Salidas</option>
+                        <option value="TRANSFERENCIA">Transferencias</option>
+
+                    </select>
+
+                    <label>
+                        Desde
+                        <input type="date" id="startDate">
+                    </label>
+
+                    <label>
+                        Hasta
+                        <input type="date" id="endDate">
+                    </label>
+
+                    <button class="secondary-button" id="filterMovementsButton">
+                        <i data-lucide="filter"></i>
+                        Filtrar
+                    </button>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tipo</th>
+                            <th>Origen</th>
+                            <th>Destino</th>
+                            <th>Usuario</th>
+                            <th>Fecha</th>
+                            <th>Detalle</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="movementsTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+                    REPORTES
+        ================================== -->
+
+        <section class="view" id="view-reportes" hidden>
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Reportes e inteligencia</h1>
+                    <p>Analiza el rendimiento de tu inventario.</p>
+                </div>
+
+                <div class="button-group">
+
+                    <button class="secondary-button" id="printReportButton">
+                        <i data-lucide="printer"></i>
+                        Imprimir
+                    </button>
+
+                    <button class="primary-button" id="exportReportButton">
+                        <i data-lucide="download"></i>
+                        Exportar CSV
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="reportMetrics" class="metrics-grid"></div>
+
+            <div class="charts-grid">
+
+                <article class="panel">
+
+                    <div class="panel-header">
+                        <h3>Productos más movidos</h3>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="topProductsChart"></canvas>
+                    </div>
+
+                </article>
+
+                <article class="panel">
+
+                    <div class="panel-header">
+                        <h3>Inventario por bodega</h3>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="warehouseReportChart"></canvas>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+                   AUDITORÍAS
+        ================================== -->
+
+        <section class="view" id="view-auditorias" hidden>
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Centro de auditoría</h1>
+                    <p>Consulta la trazabilidad de las operaciones.</p>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="toolbar">
+
+                    <input
+                            type="search"
+                            id="auditUserFilter"
+                            placeholder="Buscar por usuario..."
+                            aria-label="Buscar por usuario"
+                    >
+
+                    <select id="auditTypeFilter" aria-label="Tipo de operación">
+
+                        <option value="">Todas las operaciones</option>
+                        <option value="INSERT">Creación</option>
+                        <option value="UPDATE">Actualización</option>
+                        <option value="DELETE">Eliminación</option>
+
+                    </select>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Operación</th>
+                            <th>Entidad</th>
+                            <th>Usuario</th>
+                            <th>Fecha</th>
+                            <th>Detalle</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="auditsTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="main-footer">
+
+            <span>© 2026 LogiTrack S.A.</span>
+
+            <span>Logistics Management System v1.0</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- =====================================
+            PANEL DE NOTIFICACIONES
+====================================== -->
+
+<aside class="notification-panel" id="notificationPanel" hidden>
+
+    <div class="panel-header">
+
+        <h3>Notificaciones</h3>
+
+        <button
+                class="icon-button"
+                id="closeNotificationsButton"
+                aria-label="Cerrar notificaciones"
+        >
+            <i data-lucide="x"></i>
+        </button>
+
+    </div>
+
+    <div id="notificationsList"></div>
+
+</aside>
+
+<!-- =====================================
+            VENTANA MODAL GLOBAL
+====================================== -->
+
+<dialog class="modal" id="globalModal">
+
+    <div class="modal-header">
+
+        <h2 id="modalTitle"></h2>
+
+        <button
+                class="icon-button"
+                id="closeModalButton"
+                aria-label="Cerrar ventana"
+        >
+            <i data-lucide="x"></i>
+        </button>
+
+    </div>
+
+    <div id="modalContent"></div>
+
+</dialog>
+
+<!-- NOTIFICACIONES EMERGENTES -->
+
+<div
+        class="toast-container"
+        id="toastContainer"
+        aria-live="polite"
+></div>
+
+<!-- INDICADOR DE CARGA -->
+
+<div class="loading-overlay" id="loadingOverlay" hidden>
+
+    <div class="loader"></div>
+
+    <p>Procesando información...</p>
+
+</div>
+
+</body>
+</html>

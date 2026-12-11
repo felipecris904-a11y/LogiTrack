@@ -1,0 +1,535 @@
+
+/* ==========================================
+   LOGITRACK - RESPONSIVE DESIGN
+========================================== */
+
+/* COMPUTADORES MEDIANOS */
+
+@media (max-width: 1400px) {
+
+    .metrics-grid {
+        gap: 14px;
+    }
+
+    .metric-card {
+        padding: 18px;
+    }
+
+    .metric-header > span {
+        font-size: 8px;
+    }
+
+    .view {
+        padding: 24px;
+    }
+
+}
+
+/* ==========================================
+   PORTÁTILES
+========================================== */
+
+@media (max-width: 1200px) {
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .metric-card h2 {
+        font-size: 32px;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .topbar {
+        padding: 15px 20px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .user-information {
+        display: none;
+    }
+
+}
+
+/* ==========================================
+   TABLETS Y PANTALLAS PEQUEÑAS
+========================================== */
+
+@media (max-width: 950px) {
+
+    .app-layout,
+    .app-layout.sidebar-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* MENÚ DESPLEGABLE */
+
+    .sidebar {
+        position: fixed;
+
+        top: 0;
+        bottom: 0;
+        left: 0;
+
+        width: min(280px, 85vw);
+        height: 100vh;
+        height: 100dvh;
+
+        transform: translateX(-100%);
+
+        transition: transform 0.3s ease;
+
+        z-index: 1100;
+
+        box-shadow: 15px 0 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .app-layout.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    /* FONDO DEL MENÚ */
+
+    .app-layout.sidebar-open::after {
+        content: "";
+
+        position: fixed;
+        inset: 0;
+
+        background: rgba(0, 0, 0, 0.55);
+
+        backdrop-filter: blur(3px);
+
+        z-index: 1050;
+    }
+
+    /* RESTAURAR MENÚ COMPLETO EN MÓVIL */
+
+    .sidebar-collapsed .sidebar {
+        padding: 25px 18px;
+    }
+
+    .sidebar-collapsed .sidebar-brand {
+        justify-content: flex-start;
+        padding: 5px 8px 28px;
+    }
+
+    .sidebar-collapsed .sidebar-brand > div:not(.brand-logo),
+    .sidebar-collapsed .nav-item span,
+    .sidebar-collapsed .nav-label {
+        display: block;
+    }
+
+    .sidebar-collapsed .sidebar-status {
+        display: flex;
+    }
+
+    .sidebar-collapsed .version-info {
+        display: flex;
+    }
+
+    .sidebar-collapsed .nav-item {
+        justify-content: flex-start;
+        padding: 13px;
+    }
+
+    .sidebar-collapsed .logout-button {
+        font-size: 13px;
+        gap: 10px;
+    }
+
+    .welcome-banner {
+        min-height: 170px;
+        padding: 25px;
+    }
+
+    .view {
+        padding: 20px;
+    }
+
+    .charts-grid {
+        gap: 16px;
+    }
+
+    .main-footer {
+        margin: 10px 20px 0;
+    }
+
+}
+
+/* ==========================================
+   CELULARES GRANDES
+========================================== */
+
+@media (max-width: 700px) {
+
+    .topbar {
+        gap: 8px;
+        padding: 12px 15px;
+    }
+
+    .topbar-left,
+    .topbar-actions {
+        gap: 8px;
+    }
+
+    .breadcrumb {
+        display: none;
+    }
+
+    .icon-button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .user-profile {
+        padding-left: 10px;
+        margin-left: 0;
+    }
+
+    .user-avatar {
+        width: 37px;
+        height: 37px;
+    }
+
+    /* CONTENIDO */
+
+    .view {
+        padding: 15px;
+    }
+
+    .view.active {
+        gap: 18px;
+    }
+
+    .welcome-banner {
+        padding: 23px;
+        min-height: 180px;
+    }
+
+    .welcome-banner h1 {
+        font-size: 25px;
+    }
+
+    .welcome-banner p {
+        font-size: 12px;
+    }
+
+    .banner-icon {
+        width: 65px;
+        height: 65px;
+
+        border-radius: 18px;
+    }
+
+    .banner-icon svg {
+        width: 38px;
+        height: 38px;
+    }
+
+    /* TARJETAS */
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .metric-card {
+        padding: 16px;
+    }
+
+    .metric-header {
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .metric-header > span {
+        font-size: 8px;
+    }
+
+    .metric-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .metric-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .metric-card h2 {
+        font-size: 30px;
+    }
+
+    .metric-card p {
+        font-size: 12px;
+    }
+
+    /* GRÁFICAS */
+
+    .charts-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .chart-container {
+        height: 260px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    /* MÓDULOS */
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+
+    .page-header .primary-button {
+        width: 100%;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar input[type="search"],
+    .toolbar input[type="date"],
+    .toolbar select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .toolbar label {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .toolbar button {
+        width: 100%;
+    }
+
+    /* TABLAS */
+
+    th,
+    td {
+        padding: 12px;
+    }
+
+    /* FORMULARIOS */
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    /* AUDITORÍAS */
+
+    .audit-comparison {
+        grid-template-columns: 1fr;
+    }
+
+    /* NOTIFICACIONES */
+
+    .notification-panel {
+        top: 75px;
+        right: 12px;
+        left: 12px;
+
+        width: auto;
+    }
+
+    /* FOOTER */
+
+    .main-footer {
+        flex-direction: column;
+        align-items: center;
+
+        gap: 8px;
+
+        text-align: center;
+    }
+
+}
+
+/* ==========================================
+   CELULARES PEQUEÑOS
+========================================== */
+
+@media (max-width: 400px) {
+
+    .view {
+        padding: 12px;
+    }
+
+    .welcome-banner {
+        padding: 20px;
+    }
+
+    .banner-icon {
+        display: none;
+    }
+
+    .metric-card {
+        padding: 13px;
+    }
+
+    .metric-card h2 {
+        font-size: 27px;
+    }
+
+    .metric-card small {
+        font-size: 10px;
+    }
+
+    .metric-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .metric-header > span {
+        font-size: 8px;
+    }
+
+    .panel-header {
+        flex-wrap: wrap;
+    }
+
+    .chart-container {
+        height: 220px;
+    }
+
+    .warehouse-card {
+        padding: 18px;
+    }
+
+    .modal {
+        padding: 18px;
+    }
+
+    .movement-product-row {
+        grid-template-columns: minmax(0, 1fr) 65px 34px;
+        gap: 5px;
+    }
+
+    .movement-product-row input,
+    .movement-product-row select {
+        min-width: 0;
+        padding: 8px;
+    }
+
+    .movement-product-row .icon-button {
+        width: 34px;
+    }
+
+}
+
+/* ==========================================
+   IMPRESIÓN DE REPORTES
+========================================== */
+
+@media print {
+
+    body,
+    body[data-theme="dark"],
+    body[data-theme="light"] {
+
+        --background: #ffffff;
+        --surface: #ffffff;
+        --surface-secondary: #f1f5f9;
+        --text: #111827;
+        --text-secondary: #475569;
+        --border: #d1d5db;
+        --shadow: none;
+
+        background: white;
+        color: black;
+        color-scheme: light;
+
+    }
+
+    .sidebar,
+    .topbar,
+    .main-footer,
+    .notification-panel,
+    .toast-container,
+    .loading-overlay,
+    .toolbar,
+    .modal,
+    .button-group,
+    .primary-button,
+    .secondary-button {
+        display: none !important;
+    }
+
+    .app-layout,
+    .app-layout.sidebar-collapsed {
+        display: block;
+    }
+
+    .app-layout::after {
+        display: none !important;
+    }
+
+    .main-content {
+        width: 100%;
+    }
+
+    .view {
+        padding: 0;
+    }
+
+    .panel,
+    .metric-card,
+    .warehouse-card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-container {
+        height: 240px;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    @page {
+        margin: 15mm;
+    }
+
+}
